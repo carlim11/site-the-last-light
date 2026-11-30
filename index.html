@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1018">
+<title>THE LAST LIGHT — Por dentro do jogo</title>
+<style>
+:root{--bg:#090e16;--panel:#131d2a;--gold:#e6bd69;--pale:#f6dfaa;--muted:#b9c2ce;--line:#705b37}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#202d40 0,#0a1019 48%,#070a10 100%);color:#f2f2ee;font:16px/1.65 system-ui,Arial,sans-serif}
+a{color:var(--pale)}.wrap{width:min(1160px,92%);margin:auto}
+.hero{min-height:68vh;display:grid;align-items:center;text-align:center;padding:70px 0 45px;background:linear-gradient(#070b1280,#070b12d9),url('the_last_light_painel.png') center 9%/cover}
+.kicker{color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:.76rem;font-weight:800}
+h1{font:clamp(2.6rem,8vw,6rem)/1 Georgia,serif;letter-spacing:.09em;color:var(--pale);text-shadow:0 5px 30px #000;margin:16px 0}
+.hero p{max-width:760px;margin:20px auto;color:#e1e4e9;font-size:1.15rem}
+.btn{display:inline-block;text-decoration:none;background:linear-gradient(#f2ce7d,#b77a24);color:#17120a;font-weight:900;padding:14px 24px;border-radius:9px;border:1px solid #ffe2a0;box-shadow:0 8px 25px #0008;margin:8px}
+.btn.alt{background:#172233;color:var(--pale);border-color:#9c804d}
+nav{position:sticky;top:0;z-index:10;background:#080e17ed;backdrop-filter:blur(10px);border-block:1px solid #b18a4b55}
+nav .wrap{display:flex;gap:7px;overflow:auto;padding:10px 0}nav a{white-space:nowrap;text-decoration:none;padding:7px 11px;border-radius:7px;color:#e8e5dc;font-size:.9rem}nav a:hover{background:#ffffff16;color:var(--gold)}
+section{padding:62px 0;border-bottom:1px solid #ffffff16;scroll-margin-top:60px}
+h2{font:clamp(1.9rem,4vw,2.8rem) Georgia,serif;color:var(--pale);margin:0 0 12px}h3{color:var(--gold);margin:0 0 8px}.lead{max-width:850px;color:var(--muted);font-size:1.08rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.card{background:linear-gradient(145deg,#192638,#101824);border:1px solid #8d744855;border-radius:13px;padding:19px;box-shadow:0 12px 28px #0003}.card p{color:#c5cbd3;margin-bottom:0}
+figure{margin:24px 0;background:#111a27;border:1px solid var(--line);border-radius:14px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:10px 15px;color:#aeb9c5;font-size:.86rem}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:28px}
+.chapter{position:relative;overflow:hidden;border:1px solid #987b49;border-radius:13px;background:#121b29;min-height:260px;padding:0 17px 18px}
+.chapter .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b160d;font-weight:900;margin:14px 0 8px}
+.chapter .art{height:115px;margin:0 -17px 12px;background:linear-gradient(135deg,#26354a,#121724);display:grid;place-items:center;font-size:3.3rem;border-bottom:1px solid #a8874b66}
+.chapter:nth-child(1) .art{background:linear-gradient(120deg,#3e2521,#161d2c)}
+.chapter:nth-child(2) .art{background:linear-gradient(120deg,#354536,#171d2a)}
+.chapter:nth-child(3) .art{background:linear-gradient(120deg,#263e56,#1a2030)}
+.chapter:nth-child(4) .art{background:linear-gradient(120deg,#572d2c,#171521)}
+.chapter:nth-child(5) .art{background:linear-gradient(120deg,#3c3156,#151b2b)}
+.chapter:nth-child(6) .art{background:linear-gradient(120deg,#24505a,#111b28)}
+.chapter p{color:#c5ccd5;font-size:.94rem;margin:7px 0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.flowcol{background:#111b29;border:1px solid #76603c;border-radius:12px;padding:14px;text-align:center}
+.node{background:#d7dce4;color:#17202c;border-radius:7px;padding:8px 6px;margin:9px 0;font-weight:700;font-size:.9rem}
+.arrow{color:var(--gold);font-size:1.2rem;line-height:1}
+.person{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px;border-radius:10px;background:#0e1723}
+.avatar{width:65px;height:65px;flex:none;border-radius:9px;display:grid;place-items:center;background:#28334a;font-size:2rem;border:1px solid #8c7448}
+footer{text-align:center;padding:38px 0;color:#aeb9c5}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.timeline,.flow{grid-template-columns:1fr}.hero{min-height:60vh}.chapter{min-height:0}}
+</style></head>
+<body>
+<header class="hero" id="inicio"><div class="wrap">
+<div class="kicker">Um guia de desenvolvimento e narrativa</div>
+<h1>THE LAST LIGHT</h1><p>Por dentro do jogo: conheça a estrutura do código, os sistemas de gameplay e o caminho de Arthur em um mundo consumido pela infecção.</p>
+<a class="btn" href="the_last_light.html">▶ JOGAR THE LAST LIGHT</a>
+<a class="btn alt" href="#roteiro">Ver roteiro da campanha ↓</a>
+</div></header>
+<nav><div class="wrap"><a href="#jogo">O jogo</a><a href="#tecnologia">Tecnologias</a><a href="#fluxo">Fluxograma</a><a href="#roteiro">Roteiro</a><a href="#personagens">Personagens</a><a href="#sistemas">Sistemas</a><a href="#controles">Controles</a></div></nav>
+<main class="wrap">
+<section id="jogo"><h2>O que é THE LAST LIGHT?</h2><p class="lead">Uma aventura de ação e sobrevivência em 2D. O jogo é executado diretamente no navegador e reúne desenho em pixel art, movimentação, combate, inimigos, progressão e narrativa em uma experiência contínua.</p>
+<figure><img src="the_last_light_painel.png" alt="Painel ilustrado de apresentação de THE LAST LIGHT"><figcaption>Arte conceitual de apresentação criada para este guia. A imagem é ilustrativa; o jogo continua usando seus próprios gráficos e sprites.</figcaption></figure>
+<div class="grid"><article class="card"><h3>Objetivo</h3><p>Sobreviver às áreas infectadas, descobrir o que aconteceu e avançar pela história até encontrar a cura.</p></article><article class="card"><h3>Formato</h3><p>Jogo de navegador com HTML, CSS e JavaScript, renderizado em um canvas 2D.</p></article><article class="card"><h3>Experiência</h3><p>Exploração, combate contra zumbis, chefes, aliados, objetivos, evolução e salvamento do progresso.</p></article></div></section>
+<section id="tecnologia"><h2>Como o jogo foi construído</h2><p class="lead">O arquivo principal concentra a página, a apresentação visual e a lógica que mantém o mundo do jogo funcionando.</p>
+<div class="grid"><article class="card"><h3>HTML5</h3><p>Define a estrutura da página, o canvas, menus, HUD e controles.</p></article><article class="card"><h3>CSS3</h3><p>Organiza menus, telas, botões, interface e adaptação a diferentes tamanhos de tela.</p></article><article class="card"><h3>JavaScript</h3><p>Controla estados, personagens, colisões, combate, história, inimigos e progressão.</p></article><article class="card"><h3>Canvas 2D</h3><p>Desenha o cenário, personagens, zumbis, efeitos e elementos da interface de jogo.</p></article><article class="card"><h3>Web Audio</h3><p>Permite reproduzir e controlar os sons gerados pelo próprio navegador.</p></article><article class="card"><h3>localStorage</h3><p>Guarda configurações e dados de progresso para permitir continuar a jornada.</p></article></div></section>
+<section id="fluxo"><h2>Fluxograma do código</h2><p class="lead">Visão simplificada da arquitetura identificada no HTML: inicialização, atualização contínua e encaminhamento para os diferentes estados do jogo.</p>
+<div class="flow">
+<div class="flowcol"><h3>1 · Inicialização</h3><div class="node">Carregar HTML e CSS</div><div class="arrow">↓</div><div class="node">Preparar Canvas</div><div class="arrow">↓</div><div class="node">Configurar áudio e plataforma</div><div class="arrow">↓</div><div class="node">Exibir menu</div></div>
+<div class="flowcol"><h3>2 · Jornada</h3><div class="node">Jogador inicia</div><div class="arrow">↓</div><div class="node">Preparar personagem e mundo</div><div class="arrow">↓</div><div class="node">Carregar objetivos e fase</div><div class="arrow">↓</div><div class="node">Entrar no jogo</div></div>
+<div class="flowcol"><h3>3 · Loop principal</h3><div class="node">Ler teclado / toque / mouse</div><div class="arrow">↓</div><div class="node">Atualizar movimento e combate</div><div class="arrow">↓</div><div class="node">Atualizar inimigos e efeitos</div><div class="arrow">↓</div><div class="node">Desenhar o frame</div></div>
+<div class="flowcol"><h3>4 · Progresso</h3><div class="node">Verificar objetivos</div><div class="arrow">↓</div><div class="node">Avançar história e fases</div><div class="arrow">↓</div><div class="node">Atualizar XP e estado</div><div class="arrow">↓</div><div class="node">Salvar progresso</div></div>
+</div><p class="lead" style="margin-top:20px">O diagrama resume a lógica geral para facilitar o entendimento; não representa cada chamada ou condição individual do código.</p></section>
+<section id="roteiro"><h2>Roteiro da campanha</h2><p class="lead">Acompanhe a narrativa na ordem dos capítulos registrados no diário do jogo. As descrições abaixo distinguem os elementos identificados no código dos detalhes narrativos resumidos para apresentação.</p>
+<div class="timeline">
+<article class="chapter"><div class="num">01</div><div class="art">🌘 🏚️</div><h3>I — A Queda de Ragnar</h3><p>Arthur começa a explorar as ruínas e a vila de Ragnar. O mundo está tomado pela infecção, e os primeiros objetivos levam o jogador a enfrentar zumbis e descobrir pistas sobre a origem do caos.</p></article>
+<article class="chapter"><div class="num">02</div><div class="art">🧟 ⚔️</div><h3>Sobrevivência e reencontro</h3><p>O jogador avança pelas áreas iniciais, enfrenta grupos de inimigos e encontra aliados. A jornada inclui a Torre de Vigia e o refúgio; investigar a caixa é o passo ligado ao reencontro com Jorgin.</p></article>
+<article class="chapter"><div class="num">03</div><div class="art">🧭 🏹</div><h3>Aliados e a horda</h3><p>Os aliados ajudam a revelar perigos e a orientar Arthur. Na segunda parte, a campanha leva ao acampamento, ao campo de treino e à cidade infectada, onde a horda se torna o grande desafio.</p></article>
+<article class="chapter"><div class="num">04</div><div class="art">👹 🔥</div><h3>A Queda de Ragnar</h3><p>O capítulo I culmina no confronto com o chefe da primeira parte. Vencê-lo abre caminho para o avanço da campanha e para a próxima etapa da história.</p></article>
+<article class="chapter"><div class="num">05</div><div class="art">🧑‍🤝‍🧑 🌑</div><h3>II — Os Irmãos</h3><p>A segunda parte amplia a ameaça: Arthur precisa sobreviver às hordas e enfrentar O Enxame, uma criatura composta por partes. O progresso da horda é acompanhado por uma contagem de 18 eliminações.</p></article>
+<article class="chapter"><div class="num">06</div><div class="art">🧪 ✨</div><h3>III — A Cura</h3><p>O objetivo final é encontrar a cura. No encerramento registrado pelo jogo, Arthur e Jorgin encontram a cura dentro do último zumbi e a levam aos sobreviventes: a humanidade ganha uma chance.</p></article>
+</div>
+<div class="card" style="margin-top:20px"><h3>Nota sobre a continuidade</h3><p>O código confirma os capítulos “A Queda de Ragnar”, “Os Irmãos” e “A Cura”, além de estados para o reencontro com Jorgin, a horda e O Enxame. Alguns acontecimentos intermediários são apresentados aqui como resumo de roteiro, não como transcrição literal de todas as cenas.</p></div>
+</section>
+<section id="personagens"><h2>Personagens e ameaças</h2><div class="grid">
+<div class="card"><div class="person"><div class="avatar">🗡️</div><div><h3>Arthur</h3><p>Protagonista controlado pelo jogador.</p></div></div><p>Sua jornada é marcada por sobrevivência, combate e evolução ao longo dos capítulos.</p></div>
+<div class="card"><div class="person"><div class="avatar">🧑</div><div><h3>Jorgin</h3><p>Personagem central da história.</p></div></div><p>O reencontro com Jorgin e o desfecho ligado à cura fazem parte dos objetivos narrativos.</p></div>
+<div class="card"><div class="person"><div class="avatar">👑</div><div><h3>Lorde Ragnar</h3><p>Nome central do primeiro capítulo.</p></div></div><p>A queda de Ragnar dá nome ao capítulo inicial da campanha.</p></div>
+<div class="card"><div class="person"><div class="avatar">🧟</div><div><h3>O Enxame</h3><p>A ameaça final da segunda parte.</p></div></div><p>O código identifica o chefe composto e acompanha suas partes restantes durante o confronto.</p></div>
+<div class="card"><div class="person"><div class="avatar">🛡️</div><div><h3>Bjorn e aliados</h3><p>Personagens de apoio.</p></div></div><p>O jogo mantém estado de resgate de Bjorn e dados de um irmão/aliado na segunda parte.</p></div>
+<div class="card"><div class="person"><div class="avatar">☣️</div><div><h3>Zumbis</h3><p>A ameaça recorrente.</p></div></div><p>O jogador enfrenta inimigos infectados durante a exploração e nas etapas de horda.</p></div>
+</div></section>
+<section id="sistemas"><h2>Sistemas do jogo</h2><div class="grid"><article class="card"><h3>Combate</h3><p>Ataque, defesa, esquiva e habilidade especial fazem parte do conjunto de ações.</p></article><article class="card"><h3>Progressão</h3><p>XP, nível, pontos de habilidade e melhorias fortalecem Arthur.</p></article><article class="card"><h3>Objetivos e mapa</h3><p>O jogo atualiza objetivos e indica áreas da campanha conforme o progresso.</p></article><article class="card"><h3>Salvamento</h3><p>O progresso e configurações são gravados localmente no navegador.</p></article><article class="card"><h3>Áudio e efeitos</h3><p>O jogo inclui configurações de áudio, partículas e efeitos visuais de combate.</p></article><article class="card"><h3>PC e celular</h3><p>Há controles de teclado e mouse, além de interface de toque e joystick virtual.</p></article></div></section>
+<section id="controles"><h2>Controles</h2><div class="grid"><article class="card"><h3>PC</h3><p><b>WASD / Setas:</b> movimentar<br><b>Botão esquerdo / Espaço:</b> atacar<br><b>Botão direito / Shift:</b> defender<br><b>F:</b> habilidade<br><b>C:</b> esquiva<br><b>Q:</b> poção<br><b>E:</b> interagir<br><b>ESC:</b> pausar</p></article><article class="card"><h3>Celular</h3><p>Use o joystick virtual para movimentar e os botões na tela para atacar, defender, esquivar, usar habilidade, tomar poção e interagir.</p></article><article class="card"><h3>Comece a jogar</h3><p>Abra o jogo no mesmo diretório deste guia. Para compartilhar o site, envie também o arquivo HTML do jogo e a imagem de apresentação.</p><a class="btn" href="the_last_light.html">▶ Abrir jogo</a></article></div></section>
+</main><footer><div class="wrap"><strong style="color:var(--gold)">THE LAST LIGHT</strong><p>Sobreviva · Descubra · Enfrente · Leve esperança</p><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+</body></html>
