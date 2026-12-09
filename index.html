@@ -69,22 +69,21 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 #fluxo .flow{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 #fluxo .flowcol{min-width:0}
 #fluxo .node{line-height:1.45;white-space:normal;overflow-wrap:anywhere}
-#apresentacao .card p{line-height:1.75}
 @media(max-width:900px){#fluxo .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#roteiro .timeline,#fluxo .flow{grid-template-columns:1fr}.storyText{font-size:1rem;line-height:1.8}}
 
 /* Roteiro: leitura editorial e navegação por capítulos */
-.story-index{margin:22px 0;padding:22px}
+.story-index{margin:14px 0;padding:16px}
 .story-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
 .story-index-grid a{display:block;padding:10px 12px;border-radius:9px;background:#ffffff0a;color:var(--pale);text-decoration:none}
 .story-index-grid a:hover{background:#ffffff16}
-.story-chapter{max-width:920px;margin:24px auto;padding:clamp(22px,4vw,42px);background:linear-gradient(145deg,#171d29,#111722);border:1px solid #ffffff16;border-radius:16px;line-height:1.9}
+.story-chapter{max-width:920px;margin:14px auto;padding:clamp(16px,2.5vw,26px);background:linear-gradient(145deg,#171d29,#111722);border:1px solid #ffffff16;border-radius:16px;line-height:1.65}
 .story-chapter h3{margin:5px 0 4px;font-size:1.5rem}
-.story-chapter p{margin:14px 0;color:#d8dee8;text-align:left;line-height:1.9}
+.story-chapter p{margin:9px 0;color:#d8dee8;text-align:left;line-height:1.65}
 .story-kicker,.story-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .story-date{letter-spacing:.04em;text-transform:none;margin:8px 0 18px;color:#aeb8c8}
 .story-highlight{margin:22px 0;padding:18px 22px;border-left:4px solid var(--gold);background:#ffffff0a;color:var(--pale);font-size:1.1rem}
-.story-transition{text-align:center;margin:34px auto 20px;padding:20px;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.story-transition{text-align:center;margin:20px auto 14px;padding:14px;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
 .story-transition span{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
 .story-transition p{margin:7px 0 0;color:#b9c3d2}
 .continuity-note{max-width:920px;margin:24px auto;padding:24px;line-height:1.8}
@@ -144,7 +143,6 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <a href="#tecnologia">Tecnologias</a>
 <a href="#fluxo">Fluxograma</a>
 <a href="#roteiro">Roteiro</a>
-<a href="#apresentacao">Apresentação</a>
 <a href="#personagens">Personagens</a>
 <a href="#sistemas">Sistemas</a>
 <a href="#controles">Controles</a>
@@ -246,17 +244,12 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <div class="flow-step flow-end"><span class="flow-tag">FIM</span><strong>Encerrar a jornada</strong><small>O jogo chega ao encerramento da história.</small></div>
 </div>
 
-<div class="card flow-explain">
-<h3>Como explicar este fluxograma na apresentação</h3>
-<p>“Primeiro, o jogo carrega os arquivos e prepara o menu. Quando o jogador inicia, o sistema identifica se está no computador ou no celular e configura os controles. Depois começa o ciclo principal: o jogo recebe os comandos, movimenta os personagens, atualiza os inimigos e desenha tudo na tela. Esse ciclo se repete várias vezes por segundo.</p>
-<p>Enquanto isso, o jogo verifica se Arthur foi derrotado ou se o objetivo da fase foi concluído. Se ele perder, aparece a tela de derrota. Se cumprir o objetivo, a fase termina, o progresso é atualizado e a próxima etapa é liberada. Esse processo continua até os irmãos encontrarem a cura e a história chegar ao final.”</p>
-</div>
 </section>
 
 
 <section id="roteiro">
 <h2>Roteiro completo da história</h2>
-<p class="lead">A narrativa está organizada em ordem cronológica. Primeiro vem o prólogo oficial; depois, a campanha jogável conforme está programada na versão atual do jogo.</p>
+<p class="lead">A história está em ordem cronológica: o prólogo apresenta a origem da jornada, seguido pelas quatro fases da campanha atual.</p>
 
 <div class="story-index card">
 <h3>Índice da história</h3>
@@ -274,24 +267,13 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <div class="story-kicker">A história antes do jogo</div>
 <h3>Prólogo — O início de uma jornada</h3>
 <div class="story-date">2025 – Fevereiro de 2030</div>
-<p>Nossa história começa em 2025. Arthur, um garoto de apenas 10 anos, levava uma vida simples e feliz ao lado de sua família, composta por seus pais e seu irmão mais novo, Jorge, carinhosamente chamado de Jorgin.</p>
-<p>Os quatro viviam tranquilamente, até que, em agosto de 2027, uma tragédia mudou suas vidas para sempre: seus pais faleceram em um acidente de carro.</p>
-<p>Órfãos e sem nenhum outro familiar que pudesse cuidar deles, Arthur e Jorgin foram levados para um orfanato. Entretanto, a adaptação dos irmãos estava longe de ser fácil. As outras crianças não os receberam bem e, diariamente, arrumavam confusões com os dois.</p>
-<p>Por ser mais novo e ainda não ter força suficiente para se defender, Jorgin dependia de Arthur para protegê-lo. Assim, Arthur passou a enfrentar não apenas os garotos que o provocavam, mas também aqueles que tentavam machucar seu irmão.</p>
-<p>Apesar da pouca idade, Arthur não era ingênuo. Ele sabia que, em uma briga de rua, não existem regras. Por isso, costumava utilizar um simples cabo de vassoura como se fosse uma espada, enfrentando até mesmo vários adversários de uma só vez.</p>
-<p>Foi durante esses confrontos que Arthur desenvolveu suas primeiras habilidades de combate, aprendendo a lutar mesmo quando estava em enorme desvantagem. Sem perceber, aquelas experiências estavam preparando o garoto para algo muito pior.</p>
-<p>A vida dos irmãos já era difícil, mas tudo mudou novamente no final de 2029, quando um surto zumbi se espalhou pelo mundo. O caos tomou conta das cidades, e a humanidade passou a lutar pela própria sobrevivência.</p>
-<p>Arthur e Jorgin também foram afetados por essa nova realidade. O orfanato, que antes deveria ser um lugar seguro para as crianças, tornou-se cada vez mais vulnerável diante do avanço da epidemia.</p>
-<p>Mas nada poderia ter preparado Arthur para o que aconteceria em fevereiro de 2030.</p>
-<p>Naquele mês, uma misteriosa facção organizou uma invasão ao orfanato. Assim que conseguiram entrar, seus integrantes começaram a sequestrar todas as crianças que estavam no local.</p>
-<p>Arthur conseguiu escapar ao se esconder em um buraco na parede, permanecendo imóvel enquanto os invasores levavam os outros moradores.</p>
-<p>Infelizmente, Jorgin estava entre as crianças sequestradas.</p>
-<p>Quando finalmente teve coragem de sair de seu esconderijo, Arthur encontrou o orfanato praticamente vazio. Seu irmão havia desaparecido, e ele não fazia ideia de quem eram aquelas pessoas ou para onde haviam levado as crianças.</p>
-<p>Um sentimento de desespero, tristeza e impotência tomou conta de seu coração. Mais uma vez, Arthur havia perdido alguém que amava. Mas, dessa vez, ele não estava disposto a aceitar aquela perda.</p>
-<p>Devastado, porém determinado, Arthur encontrou uma viga de ferro caída entre os destroços do orfanato. Segurando-a firmemente, decidiu partir em busca dos responsáveis pelo sequestro.</p>
-<p>Ele não sabia onde seu irmão estava, quem eram os integrantes daquela facção ou quais perigos encontraria pelo caminho.</p>
+<p>Em 2025, Arthur, de 10 anos, vivia feliz com os pais e o irmão mais novo, Jorge, conhecido como Jorgin. Em agosto de 2027, porém, os pais dos meninos morreram em um acidente de carro. Sem outros familiares, os irmãos foram enviados a um orfanato.</p>
+<p>A adaptação foi difícil: outras crianças provocavam os dois, e Arthur sempre protegia Jorgin. Para enfrentar os valentões, usava um cabo de vassoura como espada. Essas brigas ensinaram o garoto a lutar, sem que ele imaginasse o quanto precisaria dessas habilidades.</p>
+<p>No final de 2029, um surto zumbi se espalhou pelo mundo e transformou o orfanato em um lugar cada vez mais perigoso. Em fevereiro de 2030, uma facção misteriosa invadiu o local e começou a sequestrar as crianças.</p>
+<p>Arthur conseguiu se esconder em um buraco na parede, mas Jorgin foi levado. Quando saiu do esconderijo, encontrou o orfanato vazio e não sabia quem eram os invasores nem para onde tinham levado seu irmão.</p>
+<p>Devastado, Arthur encontrou uma viga de ferro entre os destroços e decidiu partir em busca dos responsáveis. Ele não sabia quais perigos enfrentaria, mas tinha uma certeza:</p>
 <blockquote class="story-highlight"><strong>Arthur encontraria Jorgin, custasse o que custasse.</strong></blockquote>
-<p>E assim começou sua jornada em um mundo destruído, onde a esperança parecia ter desaparecido e a sobrevivência era apenas o primeiro desafio.</p>
+<p>Assim começou sua jornada em um mundo destruído, onde sobreviver era apenas o primeiro desafio.</p>
 </article>
 
 <div class="story-transition"><span>Início da campanha jogável</span><p>As etapas abaixo descrevem o conteúdo encontrado na versão atual do jogo.</p></div>
@@ -318,26 +300,6 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <p>O prólogo oficial informa que Jorgin foi sequestrado em fevereiro de 2030. Já a sequência atualmente programada no jogo apresenta Arthur começando em casa e reencontrando Jorgin no acampamento. Mantive os dois conteúdos identificados separadamente para não alterar o roteiro enviado nem esconder essa diferença. Essa ligação pode ser ajustada quando a narrativa e as cenas do jogo forem atualizadas.</p>
 </div>
 </section>
-<section id="apresentacao">
-<h2>Como apresentar este projeto na escola</h2>
-<p class="lead">Uma explicação simples, organizada e fácil de falar, sem precisar decorar termos técnicos.</p>
-<div class="grid">
-<article class="card"><h3>1 · Apresente a ideia</h3><p>“The Last Light é um jogo de ação e sobrevivência em 2D. O jogador controla Arthur em um mundo tomado por zumbis e acompanha sua busca por Jorgin e pela cura.”</p></article>
-<article class="card"><h3>2 · Mostre a história</h3><p>Explique o prólogo, a perda dos pais, o orfanato, o sequestro e a motivação de Arthur. Depois apresente as quatro fases que existem no jogo.</p></article>
-<article class="card"><h3>3 · Explique a tecnologia</h3><p>HTML organiza a página, CSS cuida da aparência e JavaScript controla as regras, personagens, inimigos e acontecimentos.</p></article>
-<article class="card"><h3>4 · Explique o fluxograma</h3><p>Mostre que o jogo carrega, abre o menu, recebe os comandos, atualiza o mundo, verifica os objetivos e salva o progresso.</p></article>
-<article class="card"><h3>5 · Demonstre o jogo</h3><p>Abra o jogo, mostre o menu, os controles, a movimentação, o combate e a interface. Se possível, mostre uma fase já avançada.</p></article>
-<article class="card"><h3>6 · Finalize</h3><p>“O objetivo do projeto foi unir programação, narrativa e jogabilidade em uma experiência que pode ser acessada pelo navegador.”</p></article>
-</div>
-<div class="card" style="margin-top:20px">
-<h3>Texto curto para falar durante a apresentação</h3>
-<p>“Bom dia. Hoje vou apresentar meu projeto, chamado The Last Light. Ele é um jogo de ação e sobrevivência em 2D, desenvolvido para funcionar no navegador. A história acompanha Arthur, que vive em um mundo tomado por zumbis e parte em uma jornada para encontrar seu irmão Jorgin e descobrir uma cura para a infecção.</p>
-<p>O jogo foi desenvolvido com HTML, CSS e JavaScript. O HTML organiza a estrutura, o CSS define a aparência e o JavaScript faz o jogo funcionar, controlando os personagens, os inimigos, os combates e as fases.</p>
-<p>Este fluxograma representa o funcionamento do jogo. Primeiro, os recursos são carregados e o menu aparece. Quando o jogador começa, o jogo lê os comandos, atualiza os personagens e os inimigos e desenha a tela. Depois verifica se o jogador venceu, perdeu ou concluiu o objetivo. Quando uma fase termina, o progresso é salvo e a próxima parte é liberada.</p>
-<p>Por fim, vou mostrar o jogo funcionando. Assim é possível ver na prática como a programação se transforma em uma experiência jogável. Obrigado.”</p>
-</div>
-</section>
-
 <section id="personagens">
 <h2>Personagens e ameaças</h2>
 
