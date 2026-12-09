@@ -31,6 +31,12 @@ h3{color:var(--gold);margin:0 0 8px}
 .card p{color:#c5cbd3;margin-bottom:0}
 figure{margin:24px 0;background:#111a27;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
+.demo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.demo-shot{margin:0;background:#111a27;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 28px #0004}
+.demo-shot img{display:block;width:100%;height:250px;object-fit:contain;background:#080d14}
+.demo-shot figcaption{display:flex;flex-direction:column;gap:3px;padding:14px 16px}
+.demo-shot figcaption strong{color:var(--pale);font-size:1rem}
+.demo-shot figcaption span{color:#aeb9c5;font-size:.88rem}
 figcaption{padding:10px 15px;color:#aeb9c5;font-size:.86rem}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:28px}
 .chapter{position:relative;overflow:hidden;border:1px solid #987b49;border-radius:13px;background:#121b29;min-height:260px;padding:0 17px 18px}
@@ -56,9 +62,10 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 .flow{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){
-.grid,.timeline,.flow{grid-template-columns:1fr}
+.grid,.timeline,.flow,.demo-gallery{grid-template-columns:1fr}
 .hero{min-height:60vh}
 .chapter{min-height:0}
+.demo-shot img{height:auto;max-height:260px}
 }
 
 .storyText{max-width:900px;margin:24px auto;padding:clamp(20px,4vw,38px);font-size:1.04rem;line-height:1.9}
@@ -140,6 +147,7 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <nav>
 <div class="wrap">
 <a href="#jogo">O jogo</a>
+<a href="#demonstracao">Demonstração</a>
 <a href="#tecnologia">Tecnologias</a>
 <a href="#fluxo">Fluxograma</a>
 <a href="#roteiro">Roteiro</a>
@@ -175,6 +183,29 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <h3>Experiência</h3>
 <p>Exploração, combate contra zumbis, chefes, aliados, objetivos, evolução e salvamento do progresso.</p>
 </article>
+</div>
+</section>
+
+<section id="demonstracao">
+<h2>Demonstração do jogo</h2>
+<p class="lead">Veja algumas telas e momentos da versão atual de THE LAST LIGHT.</p>
+<div class="demo-gallery">
+<figure class="demo-shot">
+<img src="imagens/menu.jpg" alt="Menu principal de The Last Light">
+<figcaption><strong>Menu principal</strong><span>Tela inicial e opções do jogo.</span></figcaption>
+</figure>
+<figure class="demo-shot">
+<img src="imagens/fase1.jpg" alt="Arthur enfrentando zumbis no orfanato">
+<figcaption><strong>Fase 1 — O Orfanato</strong><span>Arthur enfrenta os primeiros zumbis e busca sobreviver.</span></figcaption>
+</figure>
+<figure class="demo-shot">
+<img src="imagens/fase2.jpg" alt="Arthur atravessando a cidade em ruínas com Bjorn">
+<figcaption><strong>Fase 2 — A Cidade em Ruínas</strong><span>Bjorn é resgatado e Arthur atravessa a cidade em direção à fortaleza.</span></figcaption>
+</figure>
+<figure class="demo-shot">
+<img src="imagens/fase3.jpg" alt="Arthur enfrentando Lorde Ragnar na fortaleza">
+<figcaption><strong>Fase 3 — A Fortaleza de Ragnar</strong><span>Confronto contra Lorde Ragnar.</span></figcaption>
+</figure>
 </div>
 </section>
 
