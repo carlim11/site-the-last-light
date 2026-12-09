@@ -72,6 +72,55 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 #apresentacao .card p{line-height:1.75}
 @media(max-width:900px){#fluxo .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#roteiro .timeline,#fluxo .flow{grid-template-columns:1fr}.storyText{font-size:1rem;line-height:1.8}}
+
+/* Roteiro: leitura editorial e navegação por capítulos */
+.story-index{margin:22px 0;padding:22px}
+.story-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.story-index-grid a{display:block;padding:10px 12px;border-radius:9px;background:#ffffff0a;color:var(--pale);text-decoration:none}
+.story-index-grid a:hover{background:#ffffff16}
+.story-chapter{max-width:920px;margin:24px auto;padding:clamp(22px,4vw,42px);background:linear-gradient(145deg,#171d29,#111722);border:1px solid #ffffff16;border-radius:16px;line-height:1.9}
+.story-chapter h3{margin:5px 0 4px;font-size:1.5rem}
+.story-chapter p{margin:14px 0;color:#d8dee8;text-align:left;line-height:1.9}
+.story-kicker,.story-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.story-date{letter-spacing:.04em;text-transform:none;margin:8px 0 18px;color:#aeb8c8}
+.story-highlight{margin:22px 0;padding:18px 22px;border-left:4px solid var(--gold);background:#ffffff0a;color:var(--pale);font-size:1.1rem}
+.story-transition{text-align:center;margin:34px auto 20px;padding:20px;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.story-transition span{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.story-transition p{margin:7px 0 0;color:#b9c3d2}
+.continuity-note{max-width:920px;margin:24px auto;padding:24px;line-height:1.8}
+.continuity-note p{color:#d8dee8}
+.game-chapter{position:relative}
+.game-chapter:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;background:var(--gold);border-radius:4px}
+#fluxo .flowchart{max-width:1100px;margin:28px auto}
+.flow-step,.flow-decision,.campaign-node{padding:16px 18px;border:1px solid #ffffff24;border-radius:12px;background:#171e2b;color:#f2f4f8;text-align:center}
+.flow-step{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:5px}
+.flow-step strong,.flow-decision strong{font-size:1rem}
+.flow-step small,.campaign-node small{font-size:.88rem;line-height:1.5;color:#b9c3d2}
+.flow-tag{font-size:.7rem;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.flow-down,.flow-return,.campaign-arrow{text-align:center;color:var(--gold);font-size:1.35rem;font-weight:800;padding:7px}
+.flow-decision{max-width:720px;margin:0 auto;background:#202638;border:1px dashed #c4a66b}
+.decision-options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.decision-options span{font-size:.82rem;padding:7px 12px;border-radius:20px;background:#ffffff12;color:#e5eaf2}
+.decision-options .decision-yes{background:#632f38}.decision-options .decision-no{background:#244c43}
+.flow-loop{border:1px solid #c4a66b66;background:#c4a66b0b;border-radius:16px;padding:20px;margin:10px auto}
+.flow-loop-title{text-align:center;font-weight:800;color:var(--gold);letter-spacing:.07em;margin-bottom:16px}
+.flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flow-grid .flow-step{width:100%;height:100%}
+.flow-return{font-size:.95rem}
+.flow-branches{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:920px;margin:0 auto}
+.flow-branch .flow-step,.flow-branch .flow-decision{width:100%}
+.flow-campaign{margin:22px 0;padding:22px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff06}
+.flow-campaign h3{text-align:center;margin:0 0 18px}
+.campaign-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:center}
+.campaign-node{display:flex;flex-direction:column;gap:7px;height:100%;padding:14px 10px}
+.campaign-node b{font-size:.7rem;letter-spacing:.1em;color:var(--gold)}
+.campaign-node strong{font-size:.95rem}
+.campaign-arrow{padding:0}
+.flow-end{border-color:#c4a66b;background:#292315}
+.flow-explain{max-width:920px;margin:24px auto;padding:24px;line-height:1.8}
+.flow-explain p{color:#d8dee8}
+@media(max-width:850px){.campaign-flow{grid-template-columns:1fr}.campaign-arrow{transform:rotate(90deg)}}
+@media(max-width:620px){.story-index-grid,.flow-grid,.flow-branches{grid-template-columns:1fr}.story-chapter{padding:22px 20px}.flow-step{padding:14px}.decision-options{flex-direction:column}.decision-options span{width:100%}}
 </style>
 </head>
 
@@ -147,53 +196,84 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 
 
 <section id="fluxo">
-<h2>Fluxograma completo do funcionamento</h2>
-<p class="lead">Este fluxograma mostra o caminho do jogador desde que abre o jogo até concluir a história. Ele resume as principais decisões e sistemas do código.</p>
-<div class="flow">
-<div class="flowcol"><h3>1 · Abrir o jogo</h3>
-<div class="node">Carregar HTML, CSS e JavaScript</div><div class="arrow">↓</div>
-<div class="node">Preparar Canvas, áudio, imagens e dados salvos</div><div class="arrow">↓</div>
-<div class="node">Verificar se existe progresso salvo</div><div class="arrow">↓</div>
-<div class="node">Mostrar menu principal</div></div>
-<div class="flowcol"><h3>2 · Menu e preparação</h3>
-<div class="node">Nova jornada ou continuar</div><div class="arrow">↓</div>
-<div class="node">Escolher dificuldade</div><div class="arrow">↓</div>
-<div class="node">Inicializar Arthur, vida, poções, inimigos e fase</div><div class="arrow">↓</div>
-<div class="node">Exibir introdução e iniciar a fase</div></div>
-<div class="flowcol"><h3>3 · Loop durante o jogo</h3>
-<div class="node">Ler teclado, mouse ou toque</div><div class="arrow">↓</div>
-<div class="node">Mover personagem e aliados</div><div class="arrow">↓</div>
-<div class="node">Executar ataque, defesa, esquiva, habilidade e poção</div><div class="arrow">↓</div>
-<div class="node">Atualizar zumbis, chefes, colisões e efeitos</div><div class="arrow">↓</div>
-<div class="node">Desenhar cenário, personagens e HUD</div><div class="arrow">↻ Repetir enquanto estiver jogando</div></div>
-<div class="flowcol"><h3>4 · Verificações</h3>
-<div class="node">Arthur perdeu toda a vida?</div><div class="arrow">↓</div>
-<div class="node">Sim: tela de derrota e opção de recomeçar</div>
-<div class="node">Não: verificar inimigos e objetivo da fase</div><div class="arrow">↓</div>
-<div class="node">Objetivo concluído? Mostrar cena e recompensa</div><div class="arrow">↓</div>
-<div class="node">Salvar progresso automaticamente</div></div>
+<h2>Fluxograma completo do funcionamento do jogo</h2>
+<p class="lead">O fluxograma acompanha o funcionamento do jogo desde o carregamento até o final da campanha. Leia de cima para baixo; as setas mostram a sequência e os retornos representam ações que se repetem durante a partida.</p>
+
+<div class="flowchart">
+<div class="flow-step"><span class="flow-tag">INÍCIO</span><strong>Abrir The Last Light</strong><small>O jogador acessa o jogo pelo navegador.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Carregar os recursos</strong><small>HTML, CSS, JavaScript, canvas, imagens, áudio, personagens, cenários e dados do jogo.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Preparar o menu principal</strong><small>Apresentar as opções disponíveis e verificar o progresso salvo.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-decision"><strong>O que o jogador escolhe?</strong><div class="decision-options"><span>Iniciar / continuar</span><span>Consultar opções e controles</span></div></div>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Configurar a partida</strong><small>Identificar PC ou celular, preparar os controles e carregar personagem, vida, itens, inimigos e fase.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Mostrar introdução ou cena da fase</strong><small>Apresentar o contexto e liberar o controle do personagem.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-loop">
+<div class="flow-loop-title">CICLO PRINCIPAL — acontece continuamente durante a partida</div>
+<div class="flow-grid">
+<div class="flow-step"><strong>1. Receber comandos</strong><small>Teclado e mouse no PC; botões na tela sensível ao toque no celular.</small></div>
+<div class="flow-step"><strong>2. Controlar o personagem</strong><small>Movimentação, direção, ataque, defesa e uso de itens disponíveis.</small></div>
+<div class="flow-step"><strong>3. Atualizar o mundo</strong><small>Movimento dos inimigos e chefes, aliados, colisões, dano, animações e efeitos.</small></div>
+<div class="flow-step"><strong>4. Atualizar a interface</strong><small>Desenhar cenário, personagens, inimigos, vida, itens e HUD.</small></div>
 </div>
-<div class="card" style="margin-top:22px">
-<h3>Ordem das fases da campanha</h3>
-<div class="timeline">
-<article class="chapter"><div class="num">01</div><div class="art">🏠</div><h3>A Casa</h3><p>Arthur enfrenta os primeiros zumbis usando um pedaço de madeira. Ao derrotar 10 inimigos, desbloqueia uma espada.</p></article>
-<article class="chapter"><div class="num">02</div><div class="art">⛺</div><h3>O Acampamento</h3><p>Arthur chega ao acampamento, reencontra Jorgin e protege os sobreviventes durante as ondas de zumbis.</p></article>
-<article class="chapter"><div class="num">03</div><div class="art">🏰</div><h3>A Fortaleza</h3><p>Os irmãos enfrentam o Colosso Humano, que depois se transforma em Super Zumbi. A vitória revela uma pista sobre o laboratório.</p></article>
-<article class="chapter"><div class="num">04</div><div class="art">🧪</div><h3>O Laboratório da Cura</h3><p>Arthur e Jorgin enfrentam o último infectado e recuperam a amostra da cura.</p></article>
+<div class="flow-return">↻ Volta ao recebimento de comandos enquanto a partida continua</div>
+</div>
+<div class="flow-down">↓</div>
+<div class="flow-decision"><strong>Arthur foi derrotado?</strong><div class="decision-options"><span class="decision-no">NÃO — continuar</span><span class="decision-yes">SIM — derrota</span></div></div>
+<div class="flow-branches">
+<div class="flow-branch"><div class="flow-down">↓</div><div class="flow-step"><strong>Verificar o objetivo da fase</strong><small>Checar inimigos, condições de vitória e eventos necessários.</small></div><div class="flow-down">↓</div><div class="flow-decision"><strong>Objetivo concluído?</strong><div class="decision-options"><span>Não: voltar ao ciclo</span><span>Sim: avançar</span></div></div></div>
+<div class="flow-branch defeat"><div class="flow-down">↓</div><div class="flow-step"><strong>Tela de derrota</strong><small>Apresentar a opção de tentar novamente ou retornar, conforme as opções do jogo.</small></div><div class="flow-down">↓</div><div class="flow-step"><strong>Reiniciar ou voltar ao menu</strong></div></div>
+</div>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Concluir a fase</strong><small>Executar a transição ou cena, atualizar o progresso e preparar a próxima etapa.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-campaign">
+<h3>Progressão da campanha</h3>
+<div class="campaign-flow">
+<div class="campaign-node"><b>FASE 1</b><strong>A Casa</strong><small>Derrotar 10 zumbis e desbloquear a espada.</small></div><div class="campaign-arrow">→</div>
+<div class="campaign-node"><b>FASE 2</b><strong>O Acampamento</strong><small>Reencontrar Jorgin e defender os sobreviventes.</small></div><div class="campaign-arrow">→</div>
+<div class="campaign-node"><b>FASE 3</b><strong>A Fortaleza</strong><small>Enfrentar o Colosso Humano e o Super Zumbi.</small></div><div class="campaign-arrow">→</div>
+<div class="campaign-node"><b>FASE 4</b><strong>O Laboratório</strong><small>Derrotar o último infectado e recuperar a cura.</small></div>
 </div>
 </div>
-<div class="card" style="margin-top:18px">
-<h3>Como explicar o fluxograma</h3>
-<p>Comece dizendo que o jogo primeiro carrega seus recursos e mostra o menu. Depois que o jogador inicia, o programa entra em um ciclo que lê os comandos, atualiza os personagens e desenha a tela. A cada ciclo, verifica se Arthur morreu ou se cumpriu o objetivo. Quando uma fase termina, aparece uma cena, a recompensa é liberada e o progresso é salvo. Esse processo se repete até a cura ser encontrada.</p>
+<div class="flow-down">↓</div>
+<div class="flow-step"><strong>Final da campanha</strong><small>Arthur e Jorgin levam a cura aos sobreviventes; a humanidade ganha uma nova esperança.</small></div>
+<div class="flow-down">↓</div>
+<div class="flow-step flow-end"><span class="flow-tag">FIM</span><strong>Encerrar a jornada</strong><small>O jogo chega ao encerramento da história.</small></div>
+</div>
+
+<div class="card flow-explain">
+<h3>Como explicar este fluxograma na apresentação</h3>
+<p>“Primeiro, o jogo carrega os arquivos e prepara o menu. Quando o jogador inicia, o sistema identifica se está no computador ou no celular e configura os controles. Depois começa o ciclo principal: o jogo recebe os comandos, movimenta os personagens, atualiza os inimigos e desenha tudo na tela. Esse ciclo se repete várias vezes por segundo.</p>
+<p>Enquanto isso, o jogo verifica se Arthur foi derrotado ou se o objetivo da fase foi concluído. Se ele perder, aparece a tela de derrota. Se cumprir o objetivo, a fase termina, o progresso é atualizado e a próxima etapa é liberada. Esse processo continua até os irmãos encontrarem a cura e a história chegar ao final.”</p>
 </div>
 </section>
 
 
 <section id="roteiro">
 <h2>Roteiro completo da história</h2>
-<p class="lead">A história está dividida entre o prólogo oficial enviado pelo criador e as quatro fases que estão implementadas atualmente no jogo.</p>
-<div class="card storyText">
+<p class="lead">A narrativa está organizada em ordem cronológica. Primeiro vem o prólogo oficial; depois, a campanha jogável conforme está programada na versão atual do jogo.</p>
+
+<div class="story-index card">
+<h3>Índice da história</h3>
+<div class="story-index-grid">
+<a href="#prologo">1. Prólogo — O início de uma jornada</a>
+<a href="#fase1">2. Fase 1 — A Casa</a>
+<a href="#fase2">3. Fase 2 — O Acampamento</a>
+<a href="#fase3">4. Fase 3 — A Fortaleza</a>
+<a href="#fase4">5. Fase 4 — O Laboratório</a>
+<a href="#continuidade">6. Observação sobre a continuidade</a>
+</div>
+</div>
+
+<article class="story-chapter" id="prologo">
+<div class="story-kicker">A história antes do jogo</div>
 <h3>Prólogo — O início de uma jornada</h3>
+<div class="story-date">2025 – Fevereiro de 2030</div>
 <p>Nossa história começa em 2025. Arthur, um garoto de apenas 10 anos, levava uma vida simples e feliz ao lado de sua família, composta por seus pais e seu irmão mais novo, Jorge, carinhosamente chamado de Jorgin.</p>
 <p>Os quatro viviam tranquilamente, até que, em agosto de 2027, uma tragédia mudou suas vidas para sempre: seus pais faleceram em um acidente de carro.</p>
 <p>Órfãos e sem nenhum outro familiar que pudesse cuidar deles, Arthur e Jorgin foram levados para um orfanato. Entretanto, a adaptação dos irmãos estava longe de ser fácil. As outras crianças não os receberam bem e, diariamente, arrumavam confusões com os dois.</p>
@@ -210,20 +290,32 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <p>Um sentimento de desespero, tristeza e impotência tomou conta de seu coração. Mais uma vez, Arthur havia perdido alguém que amava. Mas, dessa vez, ele não estava disposto a aceitar aquela perda.</p>
 <p>Devastado, porém determinado, Arthur encontrou uma viga de ferro caída entre os destroços do orfanato. Segurando-a firmemente, decidiu partir em busca dos responsáveis pelo sequestro.</p>
 <p>Ele não sabia onde seu irmão estava, quem eram os integrantes daquela facção ou quais perigos encontraria pelo caminho.</p>
-<p>Mas uma coisa era certa:</p>
-<p class="quoteLine"><strong>Arthur encontraria Jorgin, custasse o que custasse.</strong></p>
+<blockquote class="story-highlight"><strong>Arthur encontraria Jorgin, custasse o que custasse.</strong></blockquote>
 <p>E assim começou sua jornada em um mundo destruído, onde a esperança parecia ter desaparecido e a sobrevivência era apenas o primeiro desafio.</p>
+</article>
+
+<div class="story-transition"><span>Início da campanha jogável</span><p>As etapas abaixo descrevem o conteúdo encontrado na versão atual do jogo.</p></div>
+
+<div class="story-chapter game-chapter" id="fase1">
+<div class="story-kicker">Capítulo 01</div><h3>Fase 1 — A Casa</h3>
+<p>Arthur desperta em casa quando os primeiros zumbis invadem Valedouro. Para se defender, ele utiliza um pedaço de madeira e precisa derrotar 10 zumbis. Depois de cumprir esse objetivo, encontra uma espada entre os pertences da família e a desbloqueia para continuar sua jornada.</p>
 </div>
-<h3 style="margin-top:30px">A campanha jogável — conforme a versão atual do código</h3>
-<div class="timeline">
-<article class="chapter"><div class="num">01</div><div class="art">🏠 🧟</div><h3>Fase 1 — A Casa</h3><p>Arthur desperta em casa quando os primeiros zumbis invadem Valedouro. Ele encontra um pedaço de madeira e precisa derrotar 10 zumbis. Depois da vitória, encontra uma espada entre os pertences da família e a desbloqueia.</p></article>
-<article class="chapter"><div class="num">02</div><div class="art">⛺ 🤝</div><h3>Fase 2 — O Acampamento</h3><p>Depois de atravessar a região infectada, Arthur chega a um acampamento de sobreviventes e reencontra Jorgin. Os irmãos decidem permanecer juntos e proteger o local das ondas de zumbis. Ao completar o objetivo, avançam em direção à fortaleza.</p></article>
-<article class="chapter"><div class="num">03</div><div class="art">🏰 ⚔️</div><h3>Fase 3 — A Fortaleza</h3><p>Arthur e Jorgin enfrentam o chefe da fortaleza: o Colosso Humano. Depois da primeira batalha, a criatura sofre uma transformação e se torna o Super Zumbi. A vitória dos irmãos revela informações que apontam para um laboratório subterrâneo onde pode estar a cura.</p></article>
-<article class="chapter"><div class="num">04</div><div class="art">🧪 ✨</div><h3>Fase 4 — O Laboratório</h3><p>Os irmãos chegam ao laboratório subterrâneo e encontram o último infectado, que guarda a amostra. Depois de derrotá-lo, recuperam a cura. O encerramento mostra Arthur e Jorgin levando a cura aos sobreviventes, dando à humanidade uma nova esperança.</p></article>
+<div class="story-chapter game-chapter" id="fase2">
+<div class="story-kicker">Capítulo 02</div><h3>Fase 2 — O Acampamento</h3>
+<p>Depois de atravessar a região infectada, Arthur chega a um acampamento de sobreviventes e reencontra Jorgin. Os irmãos decidem permanecer juntos e proteger o local das ondas de zumbis. Ao completar o objetivo, avançam em direção à fortaleza.</p>
 </div>
-<div class="card" style="margin-top:20px">
-<h3>Observação importante sobre o roteiro</h3>
-<p>O prólogo enviado conta que Jorgin foi sequestrado em fevereiro de 2030. Já a introdução atualmente escrita no jogo começa com Arthur em casa e o reencontro com Jorgin acontece no acampamento. O site mantém as duas informações separadas: primeiro o prólogo oficial e depois a sequência que está implementada no jogo. Assim, fica visível o ponto que pode ser ajustado futuramente para deixar a continuidade totalmente conectada.</p>
+<div class="story-chapter game-chapter" id="fase3">
+<div class="story-kicker">Capítulo 03</div><h3>Fase 3 — A Fortaleza</h3>
+<p>Arthur e Jorgin enfrentam o chefe da fortaleza, o Colosso Humano. Depois da primeira batalha, a criatura sofre uma transformação e se torna o Super Zumbi. A vitória dos irmãos revela informações que apontam para um laboratório subterrâneo onde pode estar a cura.</p>
+</div>
+<div class="story-chapter game-chapter" id="fase4">
+<div class="story-kicker">Capítulo 04</div><h3>Fase 4 — O Laboratório da Cura</h3>
+<p>Os irmãos chegam ao laboratório subterrâneo e encontram o último infectado, que guarda a amostra. Depois de derrotá-lo, recuperam a cura. O encerramento mostra Arthur e Jorgin levando a cura aos sobreviventes, dando à humanidade uma nova esperança.</p>
+</div>
+
+<div class="card continuity-note" id="continuidade">
+<h3>Nota sobre a continuidade da história</h3>
+<p>O prólogo oficial informa que Jorgin foi sequestrado em fevereiro de 2030. Já a sequência atualmente programada no jogo apresenta Arthur começando em casa e reencontrando Jorgin no acampamento. Mantive os dois conteúdos identificados separadamente para não alterar o roteiro enviado nem esconder essa diferença. Essa ligação pode ser ajustada quando a narrativa e as cenas do jogo forem atualizadas.</p>
 </div>
 </section>
 <section id="apresentacao">
