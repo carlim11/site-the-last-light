@@ -60,6 +60,18 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 .hero{min-height:60vh}
 .chapter{min-height:0}
 }
+
+.storyText{max-width:900px;margin:24px auto;padding:clamp(20px,4vw,38px);font-size:1.04rem;line-height:1.9}
+.storyText p{color:#d7dce3;margin:0 0 17px;text-align:left}
+.storyText h3{margin-bottom:18px}
+.quoteLine{border-left:3px solid var(--gold);padding:10px 18px;background:#ffffff08;color:var(--pale);font-size:1.1rem}
+#roteiro .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fluxo .flow{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#fluxo .flowcol{min-width:0}
+#fluxo .node{line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+#apresentacao .card p{line-height:1.75}
+@media(max-width:900px){#fluxo .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#roteiro .timeline,#fluxo .flow{grid-template-columns:1fr}.storyText{font-size:1rem;line-height:1.8}}
 </style>
 </head>
 
@@ -83,6 +95,7 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 <a href="#tecnologia">Tecnologias</a>
 <a href="#fluxo">Fluxograma</a>
 <a href="#roteiro">Roteiro</a>
+<a href="#apresentacao">Apresentação</a>
 <a href="#personagens">Personagens</a>
 <a href="#sistemas">Sistemas</a>
 <a href="#controles">Controles</a>
@@ -132,114 +145,104 @@ footer{text-align:center;padding:38px 0;color:#aeb9c5}
 </div>
 </section>
 
+
 <section id="fluxo">
-<h2>Fluxograma do código</h2>
-<p class="lead">Visão simplificada da arquitetura identificada no HTML: inicialização, atualização contínua e encaminhamento para os diferentes estados do jogo.</p>
-
+<h2>Fluxograma completo do funcionamento</h2>
+<p class="lead">Este fluxograma mostra o caminho do jogador desde que abre o jogo até concluir a história. Ele resume as principais decisões e sistemas do código.</p>
 <div class="flow">
-
-<div class="flowcol">
-<h3>1 · Inicialização</h3>
-<div class="node">Carregar HTML e CSS</div>
-<div class="arrow">↓</div>
-<div class="node">Preparar Canvas</div>
-<div class="arrow">↓</div>
-<div class="node">Configurar áudio e plataforma</div>
-<div class="arrow">↓</div>
-<div class="node">Exibir menu</div>
+<div class="flowcol"><h3>1 · Abrir o jogo</h3>
+<div class="node">Carregar HTML, CSS e JavaScript</div><div class="arrow">↓</div>
+<div class="node">Preparar Canvas, áudio, imagens e dados salvos</div><div class="arrow">↓</div>
+<div class="node">Verificar se existe progresso salvo</div><div class="arrow">↓</div>
+<div class="node">Mostrar menu principal</div></div>
+<div class="flowcol"><h3>2 · Menu e preparação</h3>
+<div class="node">Nova jornada ou continuar</div><div class="arrow">↓</div>
+<div class="node">Escolher dificuldade</div><div class="arrow">↓</div>
+<div class="node">Inicializar Arthur, vida, poções, inimigos e fase</div><div class="arrow">↓</div>
+<div class="node">Exibir introdução e iniciar a fase</div></div>
+<div class="flowcol"><h3>3 · Loop durante o jogo</h3>
+<div class="node">Ler teclado, mouse ou toque</div><div class="arrow">↓</div>
+<div class="node">Mover personagem e aliados</div><div class="arrow">↓</div>
+<div class="node">Executar ataque, defesa, esquiva, habilidade e poção</div><div class="arrow">↓</div>
+<div class="node">Atualizar zumbis, chefes, colisões e efeitos</div><div class="arrow">↓</div>
+<div class="node">Desenhar cenário, personagens e HUD</div><div class="arrow">↻ Repetir enquanto estiver jogando</div></div>
+<div class="flowcol"><h3>4 · Verificações</h3>
+<div class="node">Arthur perdeu toda a vida?</div><div class="arrow">↓</div>
+<div class="node">Sim: tela de derrota e opção de recomeçar</div>
+<div class="node">Não: verificar inimigos e objetivo da fase</div><div class="arrow">↓</div>
+<div class="node">Objetivo concluído? Mostrar cena e recompensa</div><div class="arrow">↓</div>
+<div class="node">Salvar progresso automaticamente</div></div>
 </div>
-
-<div class="flowcol">
-<h3>2 · Jornada</h3>
-<div class="node">Jogador inicia</div>
-<div class="arrow">↓</div>
-<div class="node">Preparar personagem e mundo</div>
-<div class="arrow">↓</div>
-<div class="node">Carregar objetivos e fase</div>
-<div class="arrow">↓</div>
-<div class="node">Entrar no jogo</div>
+<div class="card" style="margin-top:22px">
+<h3>Ordem das fases da campanha</h3>
+<div class="timeline">
+<article class="chapter"><div class="num">01</div><div class="art">🏠</div><h3>A Casa</h3><p>Arthur enfrenta os primeiros zumbis usando um pedaço de madeira. Ao derrotar 10 inimigos, desbloqueia uma espada.</p></article>
+<article class="chapter"><div class="num">02</div><div class="art">⛺</div><h3>O Acampamento</h3><p>Arthur chega ao acampamento, reencontra Jorgin e protege os sobreviventes durante as ondas de zumbis.</p></article>
+<article class="chapter"><div class="num">03</div><div class="art">🏰</div><h3>A Fortaleza</h3><p>Os irmãos enfrentam o Colosso Humano, que depois se transforma em Super Zumbi. A vitória revela uma pista sobre o laboratório.</p></article>
+<article class="chapter"><div class="num">04</div><div class="art">🧪</div><h3>O Laboratório da Cura</h3><p>Arthur e Jorgin enfrentam o último infectado e recuperam a amostra da cura.</p></article>
 </div>
-
-<div class="flowcol">
-<h3>3 · Loop principal</h3>
-<div class="node">Ler teclado / toque / mouse</div>
-<div class="arrow">↓</div>
-<div class="node">Atualizar movimento e combate</div>
-<div class="arrow">↓</div>
-<div class="node">Atualizar inimigos e efeitos</div>
-<div class="arrow">↓</div>
-<div class="node">Desenhar o frame</div>
 </div>
-
-<div class="flowcol">
-<h3>4 · Progresso</h3>
-<div class="node">Verificar objetivos</div>
-<div class="arrow">↓</div>
-<div class="node">Avançar história e fases</div>
-<div class="arrow">↓</div>
-<div class="node">Atualizar XP e estado</div>
-<div class="arrow">↓</div>
-<div class="node">Salvar progresso</div>
+<div class="card" style="margin-top:18px">
+<h3>Como explicar o fluxograma</h3>
+<p>Comece dizendo que o jogo primeiro carrega seus recursos e mostra o menu. Depois que o jogador inicia, o programa entra em um ciclo que lê os comandos, atualiza os personagens e desenha a tela. A cada ciclo, verifica se Arthur morreu ou se cumpriu o objetivo. Quando uma fase termina, aparece uma cena, a recompensa é liberada e o progresso é salvo. Esse processo se repete até a cura ser encontrada.</p>
 </div>
-
-</div>
-
-<p class="lead" style="margin-top:20px">O diagrama resume a lógica geral para facilitar o entendimento; não representa cada chamada ou condição individual do código.</p>
 </section>
 
+
 <section id="roteiro">
-<h2>Roteiro da campanha</h2>
-<p class="lead">Acompanhe a narrativa na ordem dos capítulos registrados no diário do jogo. As descrições abaixo distinguem os elementos identificados no código dos detalhes narrativos resumidos para apresentação.</p>
-
-<div class="timeline">
-
-<article class="chapter">
-<div class="num">01</div>
-<div class="art">🌘 🏚️</div>
-<h3>I — A Queda de Ragnar</h3>
-<p>Arthur começa a explorar as ruínas e a vila de Ragnar. O mundo está tomado pela infecção, e os primeiros objetivos levam o jogador a enfrentar zumbis e descobrir pistas sobre a origem do caos.</p>
-</article>
-
-<article class="chapter">
-<div class="num">02</div>
-<div class="art">🧟 ⚔️</div>
-<h3>Sobrevivência e reencontro</h3>
-<p>O jogador avança pelas áreas iniciais, enfrenta grupos de inimigos e encontra aliados. A jornada inclui a Torre de Vigia e o refúgio; investigar a caixa é o passo ligado ao reencontro com Jorgin.</p>
-</article>
-
-<article class="chapter">
-<div class="num">03</div>
-<div class="art">🧭 🏹</div>
-<h3>Aliados e a horda</h3>
-<p>Os aliados ajudam a revelar perigos e a orientar Arthur. Na segunda parte, a campanha leva ao acampamento, ao campo de treino e à cidade infectada, onde a horda se torna o grande desafio.</p>
-</article>
-
-<article class="chapter">
-<div class="num">04</div>
-<div class="art">👹 🔥</div>
-<h3>A Queda de Ragnar</h3>
-<p>O capítulo I culmina no confronto com o chefe da primeira parte. Vencê-lo abre caminho para o avanço da campanha e para a próxima etapa da história.</p>
-</article>
-
-<article class="chapter">
-<div class="num">05</div>
-<div class="art">🧑‍🤝‍🧑 🌑</div>
-<h3>II — Os Irmãos</h3>
-<p>A segunda parte amplia a ameaça: Arthur precisa sobreviver às hordas e enfrentar O Enxame, uma criatura composta por partes. O progresso da horda é acompanhado por uma contagem de 18 eliminações.</p>
-</article>
-
-<article class="chapter">
-<div class="num">06</div>
-<div class="art">🧪 ✨</div>
-<h3>III — A Cura</h3>
-<p>O objetivo final é encontrar a cura. No encerramento registrado pelo jogo, Arthur e Jorgin encontram a cura dentro do último zumbi e a levam aos sobreviventes: a humanidade ganha uma chance.</p>
-</article>
-
+<h2>Roteiro completo da história</h2>
+<p class="lead">A história está dividida entre o prólogo oficial enviado pelo criador e as quatro fases que estão implementadas atualmente no jogo.</p>
+<div class="card storyText">
+<h3>Prólogo — O início de uma jornada</h3>
+<p>Nossa história começa em 2025. Arthur, um garoto de apenas 10 anos, levava uma vida simples e feliz ao lado de sua família, composta por seus pais e seu irmão mais novo, Jorge, carinhosamente chamado de Jorgin.</p>
+<p>Os quatro viviam tranquilamente, até que, em agosto de 2027, uma tragédia mudou suas vidas para sempre: seus pais faleceram em um acidente de carro.</p>
+<p>Órfãos e sem nenhum outro familiar que pudesse cuidar deles, Arthur e Jorgin foram levados para um orfanato. Entretanto, a adaptação dos irmãos estava longe de ser fácil. As outras crianças não os receberam bem e, diariamente, arrumavam confusões com os dois.</p>
+<p>Por ser mais novo e ainda não ter força suficiente para se defender, Jorgin dependia de Arthur para protegê-lo. Assim, Arthur passou a enfrentar não apenas os garotos que o provocavam, mas também aqueles que tentavam machucar seu irmão.</p>
+<p>Apesar da pouca idade, Arthur não era ingênuo. Ele sabia que, em uma briga de rua, não existem regras. Por isso, costumava utilizar um simples cabo de vassoura como se fosse uma espada, enfrentando até mesmo vários adversários de uma só vez.</p>
+<p>Foi durante esses confrontos que Arthur desenvolveu suas primeiras habilidades de combate, aprendendo a lutar mesmo quando estava em enorme desvantagem. Sem perceber, aquelas experiências estavam preparando o garoto para algo muito pior.</p>
+<p>A vida dos irmãos já era difícil, mas tudo mudou novamente no final de 2029, quando um surto zumbi se espalhou pelo mundo. O caos tomou conta das cidades, e a humanidade passou a lutar pela própria sobrevivência.</p>
+<p>Arthur e Jorgin também foram afetados por essa nova realidade. O orfanato, que antes deveria ser um lugar seguro para as crianças, tornou-se cada vez mais vulnerável diante do avanço da epidemia.</p>
+<p>Mas nada poderia ter preparado Arthur para o que aconteceria em fevereiro de 2030.</p>
+<p>Naquele mês, uma misteriosa facção organizou uma invasão ao orfanato. Assim que conseguiram entrar, seus integrantes começaram a sequestrar todas as crianças que estavam no local.</p>
+<p>Arthur conseguiu escapar ao se esconder em um buraco na parede, permanecendo imóvel enquanto os invasores levavam os outros moradores.</p>
+<p>Infelizmente, Jorgin estava entre as crianças sequestradas.</p>
+<p>Quando finalmente teve coragem de sair de seu esconderijo, Arthur encontrou o orfanato praticamente vazio. Seu irmão havia desaparecido, e ele não fazia ideia de quem eram aquelas pessoas ou para onde haviam levado as crianças.</p>
+<p>Um sentimento de desespero, tristeza e impotência tomou conta de seu coração. Mais uma vez, Arthur havia perdido alguém que amava. Mas, dessa vez, ele não estava disposto a aceitar aquela perda.</p>
+<p>Devastado, porém determinado, Arthur encontrou uma viga de ferro caída entre os destroços do orfanato. Segurando-a firmemente, decidiu partir em busca dos responsáveis pelo sequestro.</p>
+<p>Ele não sabia onde seu irmão estava, quem eram os integrantes daquela facção ou quais perigos encontraria pelo caminho.</p>
+<p>Mas uma coisa era certa:</p>
+<p class="quoteLine"><strong>Arthur encontraria Jorgin, custasse o que custasse.</strong></p>
+<p>E assim começou sua jornada em um mundo destruído, onde a esperança parecia ter desaparecido e a sobrevivência era apenas o primeiro desafio.</p>
 </div>
-
+<h3 style="margin-top:30px">A campanha jogável — conforme a versão atual do código</h3>
+<div class="timeline">
+<article class="chapter"><div class="num">01</div><div class="art">🏠 🧟</div><h3>Fase 1 — A Casa</h3><p>Arthur desperta em casa quando os primeiros zumbis invadem Valedouro. Ele encontra um pedaço de madeira e precisa derrotar 10 zumbis. Depois da vitória, encontra uma espada entre os pertences da família e a desbloqueia.</p></article>
+<article class="chapter"><div class="num">02</div><div class="art">⛺ 🤝</div><h3>Fase 2 — O Acampamento</h3><p>Depois de atravessar a região infectada, Arthur chega a um acampamento de sobreviventes e reencontra Jorgin. Os irmãos decidem permanecer juntos e proteger o local das ondas de zumbis. Ao completar o objetivo, avançam em direção à fortaleza.</p></article>
+<article class="chapter"><div class="num">03</div><div class="art">🏰 ⚔️</div><h3>Fase 3 — A Fortaleza</h3><p>Arthur e Jorgin enfrentam o chefe da fortaleza: o Colosso Humano. Depois da primeira batalha, a criatura sofre uma transformação e se torna o Super Zumbi. A vitória dos irmãos revela informações que apontam para um laboratório subterrâneo onde pode estar a cura.</p></article>
+<article class="chapter"><div class="num">04</div><div class="art">🧪 ✨</div><h3>Fase 4 — O Laboratório</h3><p>Os irmãos chegam ao laboratório subterrâneo e encontram o último infectado, que guarda a amostra. Depois de derrotá-lo, recuperam a cura. O encerramento mostra Arthur e Jorgin levando a cura aos sobreviventes, dando à humanidade uma nova esperança.</p></article>
+</div>
 <div class="card" style="margin-top:20px">
-<h3>Nota sobre a continuidade</h3>
-<p>O código confirma os capítulos “A Queda de Ragnar”, “Os Irmãos” e “A Cura”, além de estados para o reencontro com Jorgin, a horda e O Enxame. Alguns acontecimentos intermediários são apresentados aqui como resumo de roteiro, não como transcrição literal de todas as cenas.</p>
+<h3>Observação importante sobre o roteiro</h3>
+<p>O prólogo enviado conta que Jorgin foi sequestrado em fevereiro de 2030. Já a introdução atualmente escrita no jogo começa com Arthur em casa e o reencontro com Jorgin acontece no acampamento. O site mantém as duas informações separadas: primeiro o prólogo oficial e depois a sequência que está implementada no jogo. Assim, fica visível o ponto que pode ser ajustado futuramente para deixar a continuidade totalmente conectada.</p>
+</div>
+</section>
+<section id="apresentacao">
+<h2>Como apresentar este projeto na escola</h2>
+<p class="lead">Uma explicação simples, organizada e fácil de falar, sem precisar decorar termos técnicos.</p>
+<div class="grid">
+<article class="card"><h3>1 · Apresente a ideia</h3><p>“The Last Light é um jogo de ação e sobrevivência em 2D. O jogador controla Arthur em um mundo tomado por zumbis e acompanha sua busca por Jorgin e pela cura.”</p></article>
+<article class="card"><h3>2 · Mostre a história</h3><p>Explique o prólogo, a perda dos pais, o orfanato, o sequestro e a motivação de Arthur. Depois apresente as quatro fases que existem no jogo.</p></article>
+<article class="card"><h3>3 · Explique a tecnologia</h3><p>HTML organiza a página, CSS cuida da aparência e JavaScript controla as regras, personagens, inimigos e acontecimentos.</p></article>
+<article class="card"><h3>4 · Explique o fluxograma</h3><p>Mostre que o jogo carrega, abre o menu, recebe os comandos, atualiza o mundo, verifica os objetivos e salva o progresso.</p></article>
+<article class="card"><h3>5 · Demonstre o jogo</h3><p>Abra o jogo, mostre o menu, os controles, a movimentação, o combate e a interface. Se possível, mostre uma fase já avançada.</p></article>
+<article class="card"><h3>6 · Finalize</h3><p>“O objetivo do projeto foi unir programação, narrativa e jogabilidade em uma experiência que pode ser acessada pelo navegador.”</p></article>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Texto curto para falar durante a apresentação</h3>
+<p>“Bom dia. Hoje vou apresentar meu projeto, chamado The Last Light. Ele é um jogo de ação e sobrevivência em 2D, desenvolvido para funcionar no navegador. A história acompanha Arthur, que vive em um mundo tomado por zumbis e parte em uma jornada para encontrar seu irmão Jorgin e descobrir uma cura para a infecção.</p>
+<p>O jogo foi desenvolvido com HTML, CSS e JavaScript. O HTML organiza a estrutura, o CSS define a aparência e o JavaScript faz o jogo funcionar, controlando os personagens, os inimigos, os combates e as fases.</p>
+<p>Este fluxograma representa o funcionamento do jogo. Primeiro, os recursos são carregados e o menu aparece. Quando o jogador começa, o jogo lê os comandos, atualiza os personagens e os inimigos e desenha a tela. Depois verifica se o jogador venceu, perdeu ou concluiu o objetivo. Quando uma fase termina, o progresso é salvo e a próxima parte é liberada.</p>
+<p>Por fim, vou mostrar o jogo funcionando. Assim é possível ver na prática como a programação se transforma em uma experiência jogável. Obrigado.”</p>
 </div>
 </section>
 
